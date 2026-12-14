@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Undangan Pernikahan Dema Yanto Duha & Sinilia Bohalima — 19 & 20 Desember 2026">
+  <meta name="theme-color" content="#1a140e">
+
+  <!-- Open Graph: preview saat link dibagikan via WhatsApp/Facebook -->
+  <meta property="og:title" content="Undangan Pernikahan Dema & Sinilia">
+  <meta property="og:description" content="Kami mengundang Anda untuk berbahagia di hari pernikahan kami — 19 & 20 Desember 2026.">
+  <meta property="og:type" content="website">
+  <!-- Ganti URL di bawah dengan link hosting Anda setelah di-upload -->
+  <meta property="og:image" content="assets/images/preview.jpg">
+
+  <title>Undangan Pernikahan Dema Yanto Duha & Sinilia Bohalima</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       1. DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --color-primary: #8b6f4e;
+      --color-secondary: #b89b72;
+      --color-gold-light: #f5e6d0;
+      --color-bg: #fffaf3;
+      --color-bg-alt: #f9f4ec;
+      --color-text: #3a3a3a;
+      --color-muted: #7a6a55;
+      --color-white: #ffffff;
+
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --font-script: 'Great Vibes', cursive;
+
+      --space-sm: 12px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --space-xl: 60px;
+
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.12);
+      --shadow-sm: 0 8px 20px rgba(139,111,78,0.25);
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ============================================================
+       2. RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       3. CANVAS PARTIKEL
+       ============================================================ */
+    #particle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       4. COVER / HERO
+       ============================================================ */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #1a140e 0%, #2a1f14 50%, #1a140e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--color-white);
+      padding: 20px;
+      transition: opacity 1s ease, visibility 1s ease;
+      overflow: hidden;
+    }
+    .cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .cover .glass-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      padding: 50px 30px;
+      background: rgba(26, 20, 14, 0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover .glass-card::before,
+    .cover .glass-card::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      border: 1px solid var(--color-secondary);
+      pointer-events: none;
+    }
+    .cover .glass-card::before { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+    .cover .glass-card::after  { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+    .anim-fade { opacity: 0; animation: fadeIn 1.5s ease forwards; }
+    .delay-1 { animation-delay: 0.3s; }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .cover .label {
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      margin-bottom: 25px;
+    }
+
+    /* Nama mempelai — vertikal rapi */
+    .cover .names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      background: linear-gradient(to right, #d9cbb8, #ffffff, #d9cbb8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmerText 4s linear infinite;
+    }
+    .cover .names .name-line { display: block; }
+    .cover .names .amp {
+      display: block;
+      font-family: var(--font-script);
+      font-size: 30px;
+      font-style: italic;
+      color: var(--color-secondary);
+      -webkit-text-fill-color: var(--color-secondary);
+      line-height: 0.9;
+      margin: 2px 0;
+    }
+    @keyframes shimmerText { to { background-position: 200% center; } }
+
+    .cover .date {
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: var(--color-gold-light);
+      border-top: 1px solid rgba(184, 155, 114, 0.3);
+      border-bottom: 1px solid rgba(184, 155, 114, 0.3);
+      padding: 10px 25px;
+      display: inline-block;
+      margin-bottom: 35px;
+    }
+
+    .cover .btn-open {
+      background: transparent;
+      color: var(--color-gold-light);
+      border: 1px solid var(--color-secondary);
+      padding: 15px 45px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 15px rgba(184, 155, 114, 0.2);
+      z-index: 10;
+    }
+    .cover .btn-open:hover {
+      background: var(--color-secondary);
+      color: #1a140e;
+      box-shadow: 0 0 30px rgba(184, 155, 114, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       5. MAIN CONTENT & SECTION
+       ============================================================ */
+    .main-content {
+      opacity: 0;
+      transition: opacity 1s ease;
+      position: relative;
+      z-index: 2;
+      background: var(--color-bg);
+      display: none;
+    }
+    .main-content.active { display: block; opacity: 1; }
+
+    .section {
+      padding: var(--space-xl) var(--space-md);
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .section-subtitle {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      margin-bottom: 30px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       6. QUOTE / AYAT
+       ============================================================ */
+    .quote-section { padding-top: var(--space-xl); }
+    .verse {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--color-muted);
+      margin-bottom: 14px;
+    }
+    .verse-ref {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       7. MEMPELAI
+       ============================================================ */
+    .couple-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    @media (min-width: 600px) {
+      .couple-grid { flex-direction: row; justify-content: center; gap: 20px; }
+    }
+    .person { text-align: center; position: relative; z-index: 2; width: 100%; max-width: 200px; }
+    .photo-wrapper { position: relative; width: 160px; height: 160px; margin: 0 auto 20px; }
+    .photo-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0%, var(--color-secondary) 25%, transparent 50%, var(--color-secondary) 75%, transparent 100%);
+      animation: rotateRing 4s linear infinite;
+      z-index: -1;
+      filter: blur(1.5px);
+    }
+    @keyframes rotateRing { 100% { transform: rotate(360deg); } }
+    .photo-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(139,111,78,0.3);
+      z-index: -1;
+    }
+    .person .photo {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fffaf3, #e8ddd0);
+      border: 4px solid #fffaf3;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 60px;
+      font-weight: 300;
+      box-shadow: inset 0 0 20px rgba(139,111,78,0.1);
+      transition: var(--transition);
+    }
+    .person .photo img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    }
+    .person .name {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #6b5238, #b89b72, #6b5238);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .person .parents { font-size: 11.5px; color: var(--color-muted); line-height: 1.8; margin-bottom: 16px; }
+    .couple-amp {
+      font-family: var(--font-script);
+      font-size: 50px;
+      color: var(--color-secondary);
+      line-height: 1;
+      text-shadow: 0 4px 10px rgba(184, 155, 114, 0.3);
+      margin: -10px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       8. COUNTDOWN
+       ============================================================ */
+    .countdown-section {
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-md);
+      max-width: 480px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 155, 114, 0.2);
+    }
+    .countdown { display: flex; justify-content: center; gap: 10px; margin: 26px 0 30px; }
+    .countdown .box {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 14px 8px;
+      min-width: 68px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    .countdown .num { font-family: var(--font-heading); font-size: 32px; font-weight: 600; color: var(--color-primary); line-height: 1; }
+    .countdown .label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--color-muted); margin-top: 6px; }
+    .btn-calendar {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      padding: 13px 36px;
+      border-radius: 50px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ============================================================
+       9. ACARA
+       ============================================================ */
+    .event-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 16px;
+      text-align: left;
+      border-left: 4px solid var(--color-secondary);
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .event-card .icon { font-size: 26px; margin-bottom: 8px; }
+    .event-card .title { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--color-primary); margin-bottom: 10px; }
+    .event-card .info { font-size: 13px; line-height: 2; color: #5a5a5a; }
+    .event-card .info strong { color: var(--color-text); font-weight: 500; }
+
+    /* ============================================================
+       10. MAPS
+       ============================================================ */
+    .map-wrapper { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+    .map-wrapper iframe { width: 100%; height: 280px; border: 0; display: block; }
+    .btn-maps {
+      display: inline-block;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .map-label {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin: 20px 0 10px;
+      text-align: left;
+    }
+
+    /* ============================================================
+       11. TIMELINE / LOVE STORY
+       ============================================================ */
+    .timeline { position: relative; padding-left: 28px; text-align: left; margin-top: 10px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-secondary), #e8ddd0);
+    }
+    .timeline-item { position: relative; padding-bottom: 28px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px; top: 4px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 2px solid var(--color-bg);
+      box-shadow: 0 0 0 2px var(--color-secondary);
+    }
+    .timeline-item .year { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--color-secondary); }
+    .timeline-item .desc { font-size: 12.5px; color: var(--color-muted); line-height: 1.7; }
+
+    /* ============================================================
+       12. GALERI
+       ============================================================ */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: linear-gradient(135deg, #e8ddd0, #d9cbb8);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 22px;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item::after {
+      content: '🔍';
+      position: absolute;
+      inset: 0;
+      background: rgba(139,111,78,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,15,10,0.92);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      padding: 20px;
+    }
+    .lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox .content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #e8ddd0, #d9cbb8);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-size: 28px;
+      padding: 80px 60px;
+      overflow: hidden;
+    }
+    .lightbox .content img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+    .lightbox .close {
+      position: absolute;
+      top: 20px; right: 24px;
+      color: var(--color-white);
+      font-size: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       13. RSVP & BUKU TAMU
+       ============================================================ */
+    .rsvp-form { text-align: left; margin-bottom: 30px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #e0d5c5;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--color-text);
+      transition: var(--transition);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-white);
+      border: none;
+      padding: 15px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .guestbook { max-height: 320px; overflow-y: auto; padding-right: 6px; text-align: left; }
+    .guest-item {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--color-secondary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .guest-item .guest-name { font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--color-primary); margin-bottom: 2px; }
+    .guest-item .guest-status { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 6px; }
+    .guest-item .guest-msg { font-size: 12.5px; color: var(--color-muted); line-height: 1.7; }
+
+    /* ============================================================
+       14. HADIAH / GIFT
+       ============================================================ */
+    .gift-card {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 14px;
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      border: 1px solid rgba(184, 155, 114, 0.2);
+    }
+    .gift-card .bank { font-size: 12px; letter-spacing: 1px; color: var(--color-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .gift-card .number { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--color-primary); letter-spacing: 1px; margin-bottom: 6px; }
+    .gift-card .owner { font-size: 12px; color: var(--color-muted); margin-bottom: 12px; }
+    .btn-copy {
+      background: var(--color-white);
+      border: 1px solid var(--color-secondary);
+      color: var(--color-primary);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    /* ============================================================
+       15. PENUTUP & FOOTER
+       ============================================================ */
+    .closing {
+      background: linear-gradient(160deg, #8b6f4e 0%, #b89b72 100%);
+      color: var(--color-white);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+      margin-top: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .closing::before {
+      content: '❦';
+      position: absolute;
+      font-size: 200px;
+      opacity: 0.08;
+      top: -30px; right: -20px;
+    }
+    .closing .title { font-family: var(--font-script); font-size: 40px; margin-bottom: 18px; }
+    .closing p { font-size: 13px; line-height: 1.9; opacity: 0.92; max-width: 340px; margin: 0 auto 26px; }
+    .closing .names { font-family: var(--font-heading); font-size: 26px; letter-spacing: 2px; }
+
+    .footer {
+      background: #6b5238;
+      color: #d9cbb8;
+      text-align: center;
+      padding: 24px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+    .footer .back-top {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--color-white);
+      font-size: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    /* ============================================================
+       16. TOAST & MUSIK
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      z-index: 9999;
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .music-btn {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      z-index: 150;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+    }
+    .music-btn.show { opacity: 1; visibility: visible; }
+    .music-btn.playing { animation: pulse 1.5s infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139,111,78,0.5); }
+      50%      { box-shadow: 0 0 0 14px rgba(139,111,78,0); }
+    }
+
+    /* ============================================================
+       17. RESPONSIF
+       ============================================================ */
+    @media (min-width: 520px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .countdown .box { min-width: 78px; padding: 16px 10px; }
+    }
+    @media (max-width: 400px) {
+      .cover .names { font-size: 32px; }
+      .cover .names .amp { font-size: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       COVER
+       ========================================================== -->
+  <div class="cover" id="cover">
+    <div class="glass-card">
+      <div class="label anim-fade delay-1">The Wedding Of</div>
+
+      <div class="names">
+        <span class="name-line">Dema Yanto Duha</span>
+        <span class="amp">&amp;</span>
+        <span class="name-line">Sinilia Bohalima</span>
+      </div>
+
+      <div class="date">19 · 20 · 12 · 2026</div>
+      <button class="btn-open" id="btnOpen">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       MAIN CONTENT
+       ========================================================== -->
+  <div class="main-content" id="mainContent">
+
+    <!-- Ayat -->
+    <section class="section quote-section reveal">
+      <p class="verse">"Jawab Yesus: 'Tidakkah kamu baca, bahwa Ia yang menciptakan manusia sejak semula menjadikan mereka laki-laki dan perempuan? Dan firman-Nya: Sebab itu laki-laki akan meninggalkan ayah dan ibunya dan bersatu dengan isterinya, sehingga keduanya itu menjadi satu daging. Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.'"</p>
+      <p class="verse-ref">— Matius 19:4-6 —</p>
+    </section>
+
+    <!-- Mempelai -->
+    <section class="section reveal couple-section">
+      <h2 class="section-title">Mempelai</h2>
+      <p class="section-subtitle">The Bride &amp; Groom</p>
+      <div class="couple-grid">
+        <div class="person">
+          <div class="photo-wrapper">
+            <div class="photo"><span>D</span></div>
+          </div>
+          <h3 class="name">Dema Yanto Duha</h3>
+          <p class="parents">Putra dari<br>A/I Asa Duha</p>
+        </div>
+
+        <div class="couple-amp">&amp;</div>
+
+        <div class="person">
+          <div class="photo-wrapper">
+            <div class="photo"><span>S</span></div>
+          </div>
+          <h3 class="name">Sinilia Bohalima</h3>
+          <p class="parents">Putri dari<br>A/I Arnias Bohalima</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="reveal">
+      <div class="countdown-section">
+        <h2 class="section-title">Save The Date</h2>
+        <p class="section-subtitle">Menuju Hari Bahagia</p>
+        <div class="countdown" id="countdown">
+          <div class="box"><div class="num" id="days">00</div><div class="label">Hari</div></div>
+          <div class="box"><div class="num" id="hours">00</div><div class="label">Jam</div></div>
+          <div class="box"><div class="num" id="minutes">00</div><div class="label">Menit</div></div>
+          <div class="box"><div class="num" id="seconds">00</div><div class="label">Detik</div></div>
+        </div>
+        <button class="btn-calendar" id="btnCalendar">+ Add to Calendar</button>
+      </div>
+    </section>
+
+    <!-- Rangkaian Acara -->
+    <section class="section reveal">
+      <h2 class="section-title">Rangkaian Acara</h2>
+      <p class="section-subtitle">Wedding Events</p>
+
+      <div class="event-card">
+        <div class="icon">💍</div>
+        <div class="title">Akad Nikah</div>
+        <div class="info">
+          <strong>Sabtu, 19 Desember 2026</strong><br>
+          ⏰ 09.00 WIB — Selesai<br>
+          📍 Rumah Mempelai Perempuan A/I Arnias Bohalima<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;Desa Hilisataro Gewa
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="icon">🎉</div>
+        <div class="title">Resepsi</div>
+        <div class="info">
+          <strong>Minggu, 20 Desember 2026</strong><br>
+          ⏰ 12.00 — 17.00 WIB<br>
+          📍 Rumah Mempelai Laki-Laki A/I Asa Duha<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;Desa Hilisataro Induk
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi Acara (2 peta) -->
+    <section class="section reveal">
+      <h2 class="section-title">Lokasi Acara</h2>
+      <p class="section-subtitle">Find Us Here</p>
+
+      <p class="map-label">💍 Akad Nikah — Desa Hilisataro Gewa</p>
+      <div class="map-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=0.6247501,97.8882668&z=15&output=embed"
+          width="100%" height="280" style="border:0;"
+          loading="lazy"
+          title="Lokasi Akad Nikah — Desa Hilisataro Gewa"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a href="https://maps.google.com/?q=0.6247501,97.8882668"
+         target="_blank" rel="noopener" class="btn-maps">🗺️ Buka Peta Akad</a>
+
+      <p class="map-label" style="margin-top: 30px;">🎉 Resepsi — Desa Hilisataro Induk</p>
+      <div class="map-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=0.6247501,97.8882668&z=15&output=embed"
+          width="100%" height="280" style="border:0;"
+          loading="lazy"
+          title="Lokasi Resepsi — Desa Hilisataro Induk"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a href="https://maps.google.com/?q=0.6247501,97.8882668"
+         target="_blank" rel="noopener" class="btn-maps">🗺️ Buka Peta Resepsi</a>
+    </section>
+
+    <!-- Love Story -->
+    <section class="section reveal">
+      <h2 class="section-title">Love Story</h2>
+      <p class="section-subtitle">Our Journey</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">2019</div>
+          <div class="desc">Pertama kali bertemu di sebuah acara kampus. Tak disangka, dari obrolan singkat tumbuh rasa yang tak pernah disadari.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2020</div>
+          <div class="desc">Mulai menjalin hubungan. Melewati masa sulit bersama, saling menguatkan dari jarak dan waktu.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2023</div>
+          <div class="desc">Lamaran dilangsungkan di hadapan keluarga besar. Sebuah janji suci mulai dirajut.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="year">2026</div>
+          <div class="desc">Menikah. Awal dari perjalanan baru, dengan izin Tuhan sampai akhir hayat. 💍</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section reveal">
+      <h2 class="section-title">Galeri</h2>
+      <p class="section-subtitle">Our Precious Moments</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-caption="Momen 1">📷</div>
+        <div class="gallery-item" data-caption="Momen 2">📷</div>
+        <div class="gallery-item" data-caption="Momen 3">📷</div>
+        <div class="gallery-item" data-caption="Momen 4">📷</div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section reveal">
+      <h2 class="section-title">RSVP</h2>
+      <p class="section-subtitle">Konfirmasi Kehadiran</p>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">Nama Lengkap</label>
+          <input type="text" id="guestName" placeholder="Masukkan nama Anda" required>
+        </div>
+        <div class="form-group">
+          <label for="guestCount">Jumlah Tamu</label>
+          <select id="guestCount">
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guestStatus">Konfirmasi</label>
+          <select id="guestStatus">
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guestMsg">Ucapan &amp; Doa</label>
+          <textarea id="guestMsg" placeholder="Tulis ucapan..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Kirim Ucapan</button>
+      </form>
+
+      <h3 class="section-title" style="font-size:22px; margin-top:20px;">Buku Tamu</h3>
+      <div class="guestbook" id="guestbook"></div>
+    </section>
+
+    <!-- Wedding Gift -->
+    <section class="section reveal">
+      <h2 class="section-title">Wedding Gift</h2>
+      <p class="section-subtitle">Amplop Digital</p>
+
+      <div class="gift-card">
+        <div class="bank">Bank BCA</div>
+        <div class="number">9868936633</div>
+        <div class="owner">a.n. Dema Yanto Duha</div>
+        <button class="btn-copy" data-copy="9868936633">📋 Copy</button>
+      </div>
+
+      <div class="gift-card">
+        <div class="bank">Bank Mandiri</div>
+        <div class="number">678330992</div>
+        <div class="owner">a.n. Sinilia Bohalima</div>
+        <button class="btn-copy" data-copy="678330992">📋 Copy</button>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="closing reveal">
+      <div class="title">Thank You</div>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+      <div class="names">Dema Yanto Duha &amp; Sinilia Bohalima</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="back-top" id="backTop" aria-label="Kembali ke atas">↑</div>
+      <div>Made with ❤️ by Dema Yanto Duha &amp; Sinilia Bohalima</div>
+      <div>© 2026 — All Rights Reserved</div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================
+       LIGHTBOX, TOAST, MUSIK
+       ========================================================== -->
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="lightboxClose" aria-label="Tutup">×</button>
+    <div class="content" id="lightboxContent">📷</div>
+  </div>
+
+  <div class="toast" id="toast">✓ Berhasil!</div>
+
+  <button class="music-btn" id="musicBtn" aria-label="Putar/Jeda musik">🎵</button>
+
+  <!--
+    MUSIK LATAR
+    ===========
+    Letakkan file MP3 di folder assets/audio/ dan sesuaikan nama file.
+    Jika tidak ada musik, biarkan tag audio kosong seperti ini.
+  -->
+  <audio id="bgMusic" loop>
+    <!-- <source src="assets/audio/musik-latar.mp3" type="audio/mpeg"> -->
+  </audio>
+
+  <!-- ==========================================================
+       JAVASCRIPT
+       ========================================================== -->
+  <script>
+    /* ----------------------------------------------------------
+       1. BUKA UNDANGAN
+       ---------------------------------------------------------- */
+    const cover = document.getElementById('cover');
+    const btnOpen = document.getElementById('btnOpen');
+    const mainContent = document.getElementById('mainContent');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    document.body.style.overflow = 'hidden';
+
+    btnOpen.addEventListener('click', () => {
+      cover.classList.add('hidden');
+      mainContent.classList.add('active');
+      musicBtn.classList.add('show');
+      document.body.style.overflow = 'auto';
+      bgMusic.play().then(() => musicBtn.classList.add('playing')).catch(() => {});
+    });
+
+    /* ----------------------------------------------------------
+       2. MUSIK
+       ---------------------------------------------------------- */
+    let isPlaying = false;
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '🔇';
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.classList.add('playing');
+          musicBtn.textContent = '🎵';
+        }).catch(() => {
+          showToast('Musik belum tersedia');
+        });
+      }
+      isPlaying = !isPlaying;
+    });
+
+    /* ----------------------------------------------------------
+       3. COUNTDOWN TIMER — target: Akad Nikah 19 Des 2026, 09.00 WIB
+       ---------------------------------------------------------- */
+    const targetDate = new Date('2026-12-19T09:00:00+07:00').getTime();
+    const countdownInterval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        clearInterval(countdownInterval);
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      document.getElementById('days').textContent =
+        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('minutes').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('seconds').textContent =
+        String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    /* ----------------------------------------------------------
+       4. RSVP & BUKU TAMU (localStorage)
+       Catatan: data tersimpan di perangkat masing-masing tamu.
+       ---------------------------------------------------------- */
+    const guestbook = document.getElementById('guestbook');
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value;
+      const status = document.getElementById('guestStatus').value;
+      const msg = document.getElementById('guestMsg').value.trim();
+
+      if (!name || !msg) {
+        showToast('Nama dan ucapan wajib diisi');
+        return;
+      }
+
+      const data = JSON.parse(localStorage.getItem('wedding_rsvp') || '[]');
+      data.push({ name, count, status, msg, time: Date.now() });
+      localStorage.setItem('wedding_rsvp', JSON.stringify(data));
+
+      loadGuestbook();
+      e.target.reset();
+      showToast('Ucapan terkirim!');
+    });
+
+    function loadGuestbook() {
+      const data = JSON.parse(localStorage.getItem('wedding_rsvp') || '[]');
+      if (data.length === 0) {
+        guestbook.innerHTML = '<p style="font-size:12px;color:var(--color-muted);text-align:center;">Belum ada ucapan. Jadilah yang pertama!</p>';
+        return;
+      }
+      guestbook.innerHTML = data.map(i => `
+        <div class="guest-item">
+          <div class="guest-name">${escapeHTML(i.name)}</div>
+          <div class="guest-status">${escapeHTML(i.status)} · ${i.count} orang</div>
+          <div class="guest-msg">${escapeHTML(i.msg)}</div>
+        </div>
+      `).reverse().join('');
+    }
+
+    // Mencegah XSS sederhana
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    loadGuestbook();
+
+    /* ----------------------------------------------------------
+       5. COPY REKENING
+       ---------------------------------------------------------- */
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          showToast('Nomor disalin!');
+        } catch {
+          showToast('Gagal menyalin, salin manual ya');
+        }
+      });
+    });
+
+    /* ----------------------------------------------------------
+       6. TOAST
+       ---------------------------------------------------------- */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    /* ----------------------------------------------------------
+       7. SCROLL REVEAL
+       ---------------------------------------------------------- */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ----------------------------------------------------------
+       8. TOMBOL KEMBALI KE ATAS
+       ---------------------------------------------------------- */
+    document.getElementById('backTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ----------------------------------------------------------
+       9. ANIMASI PARTIKEL (HATI & BINTANG BERJATUHAN)
+       ---------------------------------------------------------- */
+    function initParticles() {
+      const canvas = document.createElement('canvas');
+      canvas.id = 'particle-canvas';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      class Particle {
+        constructor() { this.reset(); this.y = Math.random() * height; }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = -20;
+          this.size = Math.random() * 8 + 4;
+          this.speedY = Math.random() * 1.5 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 1;
+          this.opacity = Math.random() * 0.6 + 0.4;
+          this.type = Math.random() > 0.4 ? 'heart' : 'star';
+          this.color = Math.random() > 0.5 ? '#ffb6c1' : '#d9cbb8';
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += Math.sin(this.y * 0.02) * 0.5 + this.speedX;
+          if (this.y > height + 20) this.reset();
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = this.color;
+
+          if (this.type === 'heart') {
+            ctx.beginPath();
+            const s = this.size;
+            const topCurveHeight = s * 0.3;
+            ctx.moveTo(this.x, this.y + topCurveHeight);
+            ctx.bezierCurveTo(this.x, this.y, this.x - s / 2, this.y, this.x - s / 2, this.y + topCurveHeight);
+            ctx.bezierCurveTo(this.x - s / 2, this.y + (s + topCurveHeight) / 2, this.x, this.y + s, this.x, this.y + s);
+            ctx.bezierCurveTo(this.x, this.y + s, this.x + s / 2, this.y + (s + topCurveHeight) / 2, this.x + s / 2, this.y + topCurveHeight);
+            ctx.bezierCurveTo(this.x + s / 2, this.y, this.x, this.y, this.x, this.y + topCurveHeight);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+    window.addEventListener('load', initParticles);
+  </script>
+
+</body>
+</html> 
